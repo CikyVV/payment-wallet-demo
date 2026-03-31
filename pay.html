@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>安全支付</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .panel {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 30px rgba(22, 119, 255, 0.1);
+    }
+    h2 {
+      font-size: 22px;
+      color: #222;
+      margin-bottom: 24px;
+    }
+    .input-box {
+      margin-bottom: 20px;
+    }
+    label {
+      font-size: 14px;
+      color: #666;
+      display: block;
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #e5e6eb;
+      border-radius: 14px;
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #1677ff;
+    }
+    .pay-way {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .way {
+      flex: 1;
+      padding: 14px;
+      border: 1px solid #e5e6eb;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+    }
+    .way.active {
+      border-color: #1677ff;
+      background: #f0f7ff;
+      color: #1677ff;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #1677ff, #0052d9);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(22, 119, 255, 0.25);
+    }
+    #success {
+      text-align: center;
+      margin-top: 20px;
+      color: #00b42a;
+      font-size: 16px;
+      display: none;
+    }
+    #error {
+      text-align: center;
+      margin-top: 20px;
+      color: #f53f3f;
+      font-size: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="panel">
+  <h2>安全支付</h2>
+  <div class="input-box">
+    <label>支付金额</label>
+    <input type="number" id="amount" placeholder="请输入金额" min="0.01" step="0.01"/>
+  </div>
+  <div class="input-box">
+    <label>支付方式</label>
+    <div class="pay-way">
+      <div class="way active">余额支付</div>
+      <div class="way">银行卡</div>
+    </div>
+  </div>
+  <button onclick="pay()">确认支付</button>
+  <div id="success">✅ 支付成功！</div>
+  <div id="error">❌ 余额不足，支付失败</div>
+</div>
+
+<script>
+  function pay() {
+    // 1. 读取当前所有账户数据
+    let balance = parseFloat(localStorage.getItem('balance')) || 12689.45;
+    let todayExp = parseFloat(localStorage.getItem('todayExp')) || 328.00;
+    let monthExp = parseFloat(localStorage.getItem('monthExp')) || 4126.70;
+
+    // 2. 获取输入金额
+    const amount = parseFloat(document.getElementById('amount').value);
+
+    // 3. 基础校验
+    if (!amount || amount <= 0) {
+      alert('请输入有效金额');
+      return;
+    }
+
+    // 4. 核心财经逻辑：余额不足则失败
+    if (amount > balance) {
+      document.getElementById('error').style.display = 'block';
+      document.getElementById('success').style.display = 'none';
+      return;
+    }
+
+    // 5. 支付成功：三大数据同步更新（财经闭环）
+    balance = balance - amount;       // 余额减少
+    todayExp = todayExp + amount;     // 今日支出增加
+    monthExp = monthExp + amount;     // 本月支出增加
+
+    // 6. 保存到本地（持久化）
+    localStorage.setItem('balance', balance);
+    localStorage.setItem('todayExp', todayExp);
+    localStorage.setItem('monthExp', monthExp);
+
+    // 7. 显示成功并跳转
+    document.getElementById('success').style.display = 'block';
+    document.getElementById('error').style.display = 'none';
+
+    setTimeout(() => {
+      location.href = 'index.html'; // 跳回首页，数据已更新
+    }, 2000);
+  }
+</script>
+</body>
+</html>

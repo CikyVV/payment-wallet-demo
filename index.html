@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>智能钱包</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+    .card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(22, 119, 255, 0.1);
+      overflow: visible; /* 关键：允许悬浮卡片溢出 */
+    }
+    .top {
+      background: linear-gradient(135deg, #1677ff, #0052d9);
+      color: #fff;
+      padding: 40px 28px 60px;
+      border-radius: 24px 24px 0 0;
+    }
+    .title {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .balance {
+      font-size: 36px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    /* 修改成悬浮卡片（覆盖蓝色区域，高级效果） */
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      padding: 22px 15px;
+      margin: -35px 20px 25px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 10;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .label {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 6px;
+    }
+    .stat .val {
+      font-size: 18px;
+      font-weight: 600;
+      color: #222;
+    }
+    .action {
+      padding: 0 28px 30px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #1677ff, #0052d9);
+      color: #fff;
+      text-align: center;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      box-shadow: 0 6px 18px rgba(22, 119, 255, 0.25);
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div class="title">我的账户</div>
+    <div class="balance" id="balanceDisplay">¥0.00</div>
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <div class="label">今日支出</div>
+      <div class="val" id="todayExp">¥0.00</div>
+    </div>
+    <div class="stat">
+      <div class="label">本月支出</div>
+      <div class="val" id="monthExp">¥0.00</div>
+    </div>
+    <div class="stat">
+      <div class="label">账户状态</div>
+      <div class="val" style="color:#00b42a">正常</div>
+    </div>
+  </div>
+  <div class="action">
+    <a href="pay.html" class="btn">发起支付</a>
+  </div>
+</div>
+
+<script>
+  let balance = parseFloat(localStorage.getItem('balance')) || 12689.45;
+  let todayExp = parseFloat(localStorage.getItem('todayExp')) || 328.00;
+  let monthExp = parseFloat(localStorage.getItem('monthExp')) || 4126.70;
+
+  document.getElementById('balanceDisplay').innerText = '¥' + balance.toFixed(2);
+  document.getElementById('todayExp').innerText = '¥' + todayExp.toFixed(2);
+  document.getElementById('monthExp').innerText = '¥' + monthExp.toFixed(2);
+</script>
+</body>
+</html>
